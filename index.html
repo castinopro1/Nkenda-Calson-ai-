@@ -1,1 +1,193 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d20">
+<title>NKENDA CALSON AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d20;color:white;font-family:Arial,sans-serif}
+header{padding:18px;background:#111b36;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:19px;font-weight:bold;color:#55c8ff}
+button{border:0;border-radius:9px;padding:12px;background:#2563eb;color:white;font-weight:bold;cursor:pointer}
+nav{display:flex;gap:8px;padding:12px;overflow-x:auto;background:#101a32}
+nav button{white-space:nowrap;background:#253452}
+main{padding:15px;max-width:850px;margin:auto}
+section{display:none}
+section.active{display:block}
+.card{background:#14213d;border:1px solid #304366;border-radius:14px;padding:17px;margin:13px 0}
+h1{font-size:27px}
+h2{color:#60c8ff}
+p{line-height:1.6;color:#d5def0}
+input,textarea{width:100%;padding:14px;margin:8px 0;background:#0c1530;color:white;border:1px solid #405477;border-radius:9px}
+#messages{height:340px;overflow-y:auto;background:#0c1530;padding:12px;border-radius:12px}
+.msg{padding:12px;margin:9px 0;border-radius:10px;line-height:1.5;white-space:pre-wrap}
+.user{background:#244b85;text-align:right}
+.ai{background:#1c3150}
+.controls{display:flex;gap:7px;margin-top:10px}
+.controls input{flex:1;min-width:0}
+.controls button{padding:10px}
+.lesson{border-bottom:1px solid #405477;padding:12px 0}
+footer{text-align:center;color:#8fa4c7;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">NKENDA CALSON AI</div>
+<button onclick="show('login')">Account</button>
+</header>
+
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('chat')">AI Chat</button>
+<button onclick="show('academy')">Video Academy</button>
+<button onclick="show('english')">English School</button>
+<button onclick="show('login')">Login</button>
+</nav>
+
+<main>
+<section id="home" class="active">
+<div class="card">
+<h1>Welcome to NKENDA CALSON AI</h1>
+<h2>Your intelligent learning assistant</h2>
+<p>Learn technology, programming, English grammar and many other subjects.</p>
+<button onclick="show('chat')">Start Chatting</button>
+</div>
+<div class="card">
+<h2>Our Learning Academy</h2>
+<p>Learn step by step with beginner-friendly lessons.</p>
+<button onclick="show('academy')">Explore Academy</button>
+</div>
+<div class="card">
+<h2>English School</h2>
+<p>Improve your English grammar, vocabulary and communication.</p>
+<button onclick="show('english')">Start Learning</button>
+</div>
+</section>
+
+<section id="chat">
+<h1>NKENDA AI Assistant</h1>
+<p>Ask a question or use your microphone.</p>
+<div id="messages">
+<div class="msg ai">Hello! Welcome to NKENDA CALSON AI. How can I help you learn today?</div>
+</div>
+<div class="controls">
+<input id="question" placeholder="Type your question...">
+<button onclick="send()">Send</button>
+</div>
+<div class="controls">
+<button onclick="listen()">🎤 Speak</button>
+<button onclick="stopSpeech()">Stop Voice</button>
+</div>
+</section>
+
+<section id="academy">
+<h1>Beginner Video Academy</h1>
+<p>Choose a lesson to begin.</p>
+<div class="card">
+<h2>1. Introduction to Computers</h2>
+<p>Learn the basic parts of a computer.</p>
+</div>
+<div class="card">
+<h2>2. Introduction to HTML</h2>
+<p>Learn how websites are created.</p>
+</div>
+<div class="card">
+<h2>3. Introduction to CSS</h2>
+<p>Learn how to design beautiful websites.</p>
+</div>
+<div class="card">
+<h2>4. Introduction to JavaScript</h2>
+<p>Learn how to make websites interactive.</p>
+</div>
+<div class="card">
+<h2>5. Introduction to AI</h2>
+<p>Understand artificial intelligence.</p>
+</div>
+<p>Video lessons will be connected in the next development stage.</p>
+</section>
+
+<section id="english">
+<h1>English Learning School</h1>
+<div class="card">
+<h2>Lesson 1: Nouns</h2>
+<p>A noun is the name of a person, place, animal or thing.</p>
+<p>Examples: Teacher, London, Dog, Book.</p>
+</div>
+<div class="card">
+<h2>Lesson 2: Verbs</h2>
+<p>A verb is a word that expresses an action or state.</p>
+<p>Examples: Eat, Read, Write, Play.</p>
+</div>
+<div class="card">
+<h2>Lesson 3: Adjectives</h2>
+<p>An adjective describes a noun.</p>
+<p>Examples: Beautiful, Tall, Happy.</p>
+</div>
+<div class="card">
+<h2>Practice Quiz</h2>
+<p>Which word is a verb?</p>
+<button onclick="alert('Correct! Read is a verb.')">Read</button>
+<button onclick="alert('Try again!')">Beautiful</button>
+</div>
+</section>
+
+<section id="login">
+<h1>My Account</h1>
+<div class="card">
+<h2>Create an Account / Login</h2>
+<input id="email" type="email" placeholder="Email address">
+<input id="password" type="password" placeholder="Password">
+<button onclick="alert('Account registration will be available after secure backend setup.')">Sign Up</button>
+<button onclick="alert('Secure login will be connected after backend setup.')">Login</button>
+<p>Account security will be implemented with a secure backend.</p>
+</div>
+</section>
+</main>
+
+<footer>
+NKENDA CALSON AI<br>
+Created by CASTINO PRO AX<br>
+Learning • Technology • Innovation
+</footer>
+
+<script>
+function show(id){
+document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+function addMessage(text,type){
+const box=document.getElementById('messages');
+const div=document.createElement('div');
+div.className='msg '+type;
+div.textContent=text;
+box.appendChild(div);
+box.scrollTop=box.scrollHeight;
+}
+function send(){
+const input=document.getElementById('question');
+const q=input.value.trim();
+if(!q)return;
+addMessage(q,'user');
+input.value='';
+addMessage('Thank you for your question! The secure AI service has not been connected yet. Your real AI answers will work after we connect the backend.','ai');
+}
+function listen(){
+const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!Speech){alert('Voice input is not supported in this browser. Try Chrome.');return;}
+const recognition=new Speech();
+recognition.lang='en-GB';
+recognition.onresult=e=>{
+document.getElementById('question').value=e.results[0][0].transcript;
+};
+recognition.start();
+}
+function stopSpeech(){
+speechSynthesis.cancel();
+}
+</script>
+</body>
+</html>
+
